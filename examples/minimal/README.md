@@ -16,6 +16,6 @@ docker run --rm \
   pytest -q test_runner_smoke.py
 ```
 
-`test_runner_smoke.py` only checks that pytest and httpx import — it does not
-need a live server. Replace `E2E_BASE_URL` and add real HTTP tests when you
-attach this image to compose.
+`test_runner_smoke.py` checks pytest, httpx, and headless Chromium launch — it
+does not need a live server. Replace `E2E_BASE_URL` and add real HTTP or
+Playwright tests when you attach this image to a product stack.

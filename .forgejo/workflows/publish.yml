@@ -105,11 +105,12 @@ jobs:
       - name: Smoke
         run: |
           set -euo pipefail
+          # Includes Playwright Chromium launch (see examples/minimal).
           docker run --rm \
             -v "${PWD}/examples/minimal:/e2e:ro" \
             -w /e2e \
             hostile-e2e-runner:smoke \
-            pytest -q
+            pytest -q -v
 
       - name: Login and multi-arch push
         run: |
